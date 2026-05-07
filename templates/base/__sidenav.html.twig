@@ -1,0 +1,31 @@
+{% trans_default_domain 'base' %}
+
+<nav class="p-4 h-full overflow-y-auto">
+    <div class="mb-6 px-3">
+        <a href="{{ path('dashboard') }}">
+            <img alt="logo" src="{{ asset('logo.png') }}" class="h-8"/>
+        </a>
+    </div>
+
+    {{ knp_menu_render('main') }}
+
+    {% if app.user.teams|length %}
+        <div class="label">{% trans %}elements{% endtrans %}</div>
+        {{ knp_menu_render('elements') }}
+    {% endif %}
+
+    {% if app.user.akademieUser %}
+        <div class="label">{% trans %}academy{% endtrans %}</div>
+        {{ knp_menu_render('academy') }}
+    {% endif %}
+
+    {% if app.user.adminRole %}
+        <div class="label">{% trans %}teamAdminArea{% endtrans %}</div>
+        {{ knp_menu_render('teamAdmin') }}
+    {% endif %}
+
+    {% if 'ROLE_ADMIN' in app.user.roles %}
+        <div class="label">{% trans %}superAdminArea{% endtrans %}</div>
+        {{ knp_menu_render('admin') }}
+    {% endif %}
+</nav>

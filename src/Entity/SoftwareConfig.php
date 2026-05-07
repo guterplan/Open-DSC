@@ -1,0 +1,154 @@
+<?php
+
+namespace App\Entity;
+
+use Ambta\DoctrineEncryptBundle\Configuration\Encrypted;
+use App\Repository\SoftwareConfigRepository;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\HttpFoundation\File\File;
+use Symfony\Component\Validator\Constraints as Assert;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
+
+/**
+ * @Vich\Uploadable
+ */
+#[ORM\Entity(repositoryClass: SoftwareConfigRepository::class)]
+class SoftwareConfig
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: 'integer')]
+    private $id;
+
+    /**
+     * @Encrypted()
+     */
+    #[ORM\Column(type: 'text')]
+    #[Assert\NotBlank]
+    private $name;
+
+    /**
+     * @Encrypted()
+     */
+    #[ORM\Column(type: 'text')]
+    #[Assert\NotBlank]
+    private $config;
+
+    #[ORM\Column(type: 'boolean')]
+    private $activ;
+
+    #[ORM\Column(type: 'datetime')]
+    private $createdAt;
+
+    #[ORM\ManyToOne(targetEntity: Software::class, inversedBy: 'config')]
+    #[ORM\JoinColumn(nullable: false)]
+    private $software;
+
+    /**
+     * @var string
+     */
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private $upload;
+
+    /**
+     *
+     * @Vich\UploadableField(mapping="software", fileNameProperty="upload")
+     * @var File
+     */
+    #[Assert\File(maxSize: '600k', mimeTypes: ['image/jpg', 'image/jpeg', 'image/gif', 'image/png'], mimeTypesMessage: 'Please upload a valid JP, JPEG, GIF or PNG')]
+    private $uploadFile;
+
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    public function getConfig(): ?string
+    {
+        return $this->config;
+    }
+
+    public function setConfig(string $config): self
+    {
+        $this->config = $config;
+
+        return $this;
+    }
+
+    public function getActiv(): ?bool
+    {
+        return $this->activ;
+    }
+
+    public function setActiv(bool $activ): self
+    {
+        $this->activ = $activ;
+
+        return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeInterface $createdAt): self
+    {
+        $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    public function getSoftware(): ?Software
+    {
+        return $this->software;
+    }
+
+    public function setSoftware(?Software $software): self
+    {
+        $this->software = $software;
+
+        return $this;
+    }
+
+    public function setUploadFile(File $upload = null)
+    {
+        $this->uploadFile = $upload;
+
+        // VERY IMPORTANT:
+        // It is required that at least one field changes if you are using Doctrine,
+        // otherwise the event listeners won't be called and the file is lost
+        if ($upload) {
+            // if 'updatedAt' is not defined in your entity, use another property
+            $this->createdAt = new \DateTime('now');
+        }
+    }
+
+    public function getUploadFile()
+    {
+        return $this->uploadFile;
+    }
+
+    public function setUpload($upload)
+    {
+        $this->upload = $upload;
+    }
+
+    public function getUpload()
+    {
+        return $this->upload;
+    }
+}

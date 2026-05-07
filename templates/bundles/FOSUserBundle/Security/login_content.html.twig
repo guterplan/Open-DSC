@@ -1,0 +1,26 @@
+{% trans_default_domain 'FOSUserBundle' %}
+
+{% if error %}
+    <div class="bg-red-50 border border-red-200 rounded-md p-3 text-sm text-red-700 mb-4">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+{% endif %}
+
+<form action="{{ path("fos_user_security_check") }}" method="post">
+    {% if csrf_token %}
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
+    {% endif %}
+
+    <div class="mb-4">
+        <label for="username" class="block text-[13px] font-medium text-primary-700 mb-1">{{ 'security.login.username'|trans }}</label>
+        <input type="text" id="username" name="_username" value="{{ last_username }}" required="required" autocomplete="username"
+               class="w-full rounded-md border-primary-300 shadow-sm text-sm focus:ring-2 focus:ring-accent-500 focus:border-accent-500 px-3 py-2">
+    </div>
+
+    <div class="mb-6">
+        <label for="password" class="block text-[13px] font-medium text-primary-700 mb-1">{{ 'security.login.password'|trans }}</label>
+        <input type="password" id="password" name="_password" required="required" autocomplete="current-password"
+               class="w-full rounded-md border-primary-300 shadow-sm text-sm focus:ring-2 focus:ring-accent-500 focus:border-accent-500 px-3 py-2">
+    </div>
+
+    <button type="submit" id="_submit" name="_submit" value="{{ 'security.login.submit'|trans }}"
+            class="w-full btn py-2.5 text-sm justify-center">{{ 'security.login.submit'|trans }}</button>
+</form>

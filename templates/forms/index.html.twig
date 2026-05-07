@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'forms' %}
+
+{% set fullWidthLayout = true %}
+
+{% block title %}
+    {{ titel }}
+{% endblock %}
+
+{% block CTA %}
+    <a href="{{ path('forms_new') }}" class="btn btn-create">
+        {% trans %}newForm{% endtrans %}
+    </a>
+{% endblock %}
+
+{% block body %}
+    {{ include('forms/__indexTable.html.twig') }}
+{% endblock %}

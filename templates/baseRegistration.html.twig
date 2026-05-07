@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+    {{ include('base/__head.html.twig') }}
+    <body class="bg-primary-50">
+        <main class="min-h-screen flex items-center justify-center p-6">
+            <div id="content" class="w-full max-w-md">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+        {% block javascripts %}{% endblock %}
+    </body>
+</html>

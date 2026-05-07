@@ -1,0 +1,51 @@
+{% trans_default_domain 'base' %}
+<!DOCTYPE html>
+<html>
+    {{ include('base/__head.html.twig') }}
+    <body {{ stimulus_controller('appUi') }}>
+        <main class="flex">
+            <aside class="fixed">
+                {{ include('base/__sidenav.html.twig') }}
+            </aside>
+            <article class="grow ml-60 flex flex-col min-h-screen">
+                <div id="topbar">
+                    {% if backButton is defined %}
+                        <a href="{{ backButton }}" class="material-symbols-outlined mr-2 text-primary-600 hover:text-primary-900">
+                            arrow_left_alt
+                        </a>
+                    {% endif %}
+                    <h2 class="flex flex-grow justify-start text-[17px] font-semibold mb-0 text-primary-900">{% block title %}{% endblock %}</h2>
+                    {{ include('base/__teamToggle.html.twig') }}
+                    {{ include('base/__topnav.html.twig') }}
+                </div>
+                <div class="flex-grow p-6">
+                    <div class="container {{ fullWidthLayout is defined and fullWidthLayout ? 'max-w-full' : 'max-w-6xl mx-auto' }}">
+                        {% apply spaceless %}
+                            <div id="bock-cta" class="flex flex-row flex-wrap gap-2 items-center justify-start mb-6">
+                                {% block CTA %}{% endblock %}
+                            </div>
+                        {% endapply %}
+                        <div id="content">
+                            {% block body %}{% endblock %}
+                        </div>
+                    </div>
+                </div>
+                {{ include('base/__snack.html.twig') }}
+                <footer class="mt-auto">
+                    {{ include('base/__footer.html.twig') }}
+                </footer>
+            </article>
+        </main>
+        <div id="modal-remote-content" class="modal">
+            <div data-close="#modal-remote-content" class="modal-close"></div>
+            <div class="modal-inner"></div>
+        </div>
+        {{ encore_entry_script_tags('app') }}
+        <script>
+            window.translations = {
+                'confirmAction': '{{ 'confirmAction'|trans }}',
+            }
+        </script>
+        {% block javascripts %}{% endblock %}
+    </body>
+</html>

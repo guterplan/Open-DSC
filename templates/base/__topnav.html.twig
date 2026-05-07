@@ -1,0 +1,28 @@
+{% trans_default_domain 'base' %}
+<div class="flex flex-row items-center justify-end relative">
+    <button data-type="dropdown" data-target="#topnav-menu" class="material-symbols-outlined text-xl flex items-center justify-center w-9 h-9 rounded-md text-primary-500 hover:text-primary-900 hover:bg-primary-50 transition-colors duration-150">
+        more_vert
+    </button>
+    <ul id="topnav-menu" role="dropdownmenu" class="dropdown hidden top-10">
+        {% if demo == 'prod' %}
+            <li class="relative">
+                <a href="{{ path('connect_keycloak_edit') }}">
+                    <span class="material-symbols-outlined">person</span>
+                    {% trans %}editProfile{% endtrans %}
+                </a>
+            </li>
+            <li class="relative">
+                <a href="{{ path('connect_keycloak_edit') }}">
+                    <span class="material-symbols-outlined">lock</span>
+                    {% trans %}changePassword{% endtrans %}
+                </a>
+            </li>
+        {% endif %}
+        <li class="relative border-t border-primary-100">
+            <a href="{{ path('logout_keycloak') }}">
+                <span class="material-symbols-outlined">logout</span>
+                {% trans %}Logout{% endtrans %}
+            </a>
+        </li>
+    </ul>
+</div>

@@ -1,0 +1,38 @@
+{% extends 'email/base.html.twig' %}
+{% block header %}
+    -- Kurs noch nicht abgeschlossen --
+{% endblock %}
+
+{% block content %}
+    <h4>
+        {{ buchung.kurs.title }}
+    </h4>
+    <b>
+        Hallo,
+    </b>
+    <p>
+        Sie erhalten diese E-mail, da Sie einen Datenschutzkurs in Ihrer Akademie noch nicht abgeschlossen haben. Bitte
+        Schließen Sie diesen Kurs so bald wie möglich ab.
+    </p>
+    <b>
+        Kurs: {{ buchung.kurs.title }}
+    </b>
+    <spacer size="16"></spacer>
+    <p>
+        <a href="{{ absolute_url(path('akademie_kurs', {'kurs':buchung.id})) }}">Klicken Sie hier um direkt zu dem Kurs
+            zu gelangen.</a>
+    </p>
+    <spacer size="16"></spacer>
+    <p>
+        Sie erhalten diese E-Mail, weil Sie in Ihrer Datenschutzcenter Akademie {{ buchung.user.akademieUser.name }}
+        noch einen Kurs haben, der nicht abgeschlossen ist.
+    </p>
+    <spacer size="16"></spacer>
+    <p>
+        Wenn Sie Fragen zum Datenschutz und den Hintergründen zu dieser Schulung haben, melden Sie sich bei Ihrem
+        Datenschutzbeauftragten, den Datenschutzkoordinatoren oder bei der Geschäftsführung.<br>
+        E-Mail: {{ buchung.user.akademieUser.email }}<br>
+        Telefon: {{ buchung.user.akademieUser.telefon }}
+    </p>
+
+{% endblock %}

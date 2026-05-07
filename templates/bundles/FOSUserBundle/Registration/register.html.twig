@@ -1,0 +1,8 @@
+{% extends "@FOSUser/layout.html.twig" %}
+{% block loginHead %}
+    <h1 class="text-[22px] font-semibold text-primary-900">Datenschutzcenter</h1>
+    <p class="text-sm text-primary-500 mt-1">Registrieren</p>
+{% endblock %}
+{% block fos_user_content %}
+    {% include "@FOSUser/Registration/register_content.html.twig" %}
+{% endblock fos_user_content %}

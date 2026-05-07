@@ -1,0 +1,11 @@
+{% extends 'bericht/berichtBase.html.twig' %}
+
+{% block body %}
+    {% for d in daten %}
+        {% if min is null %}
+            {{ include('bericht/__vvtBericht.html.twig', {'d':d}) }}
+        {% else %}
+            {{ include('bericht/__vvtMinBericht.html.twig', {'d':d}) }}
+        {% endif %}
+    {% endfor %}
+{% endblock %}

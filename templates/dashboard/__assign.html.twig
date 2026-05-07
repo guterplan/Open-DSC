@@ -1,0 +1,92 @@
+{% trans_default_domain 'dashboard' %}
+<h3 class="mb-4">{% trans %}myAssignment{% endtrans %}</h3>
+<div class="bg-white border border-primary-200 rounded-lg mb-6">
+    {% set tabWidth = (1/tabsAssignments|length)*100|round(2) %}
+    <div class="tabs flex flex-col w-full">
+        <div class="tabs-nav px-4 pt-2">
+            {% for tab, data in tabsAssignments %}
+                <button data-type="tabs" data-target="#tab-{{ tab }}" class="{{ loop.first ? ' active' }}" style="width: {{ tabWidth }}%">
+                    <img src="{{ asset(data.image) }}" alt="" class="h-5 w-5" />
+                    <span class="text-xs">{{ tab|trans }}</span>
+                </button>
+            {% endfor %}
+            <div role="indicator" class="tabs-indicator" style="width: {{ tabWidth }}%"></div>
+        </div>
+        <div class="tabs-content px-4 pb-4">
+            <div id="tab-tasks" role="tabpanel" class="tab-content active">
+                <ul class="space-y-1">
+                    {% for a in assignTasks %}
+                        <li class="flex justify-between items-center py-2 px-3 bg-primary-50/50 rounded-md text-sm">
+                            <a href="{{ path('task_edit',{'id':a.id}) }}" class="text-primary-700 hover:text-accent-700">{{ a.team.name }}: {{ a.title }}</a>
+                            <span class="text-xs text-primary-400">{{ a.createdAt|date('d.m.Y') }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div id="tab-academy" role="tabpanel" class="tab-content">
+                <ul class="space-y-1">
+                    {% for a in akademie %}
+                        <li class="flex justify-between items-center py-2 px-3 bg-primary-50/50 rounded-md text-sm">
+                            <a href="{{ path('akademie_kurs',{'kurs':a.id}) }}" class="text-primary-700 hover:text-accent-700">{{ a.kurs.title }}</a>
+                            <span class="text-xs text-primary-400">{{ a.zugewiesen|date('d.m.Y') }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div id="tab-audit" role="tabpanel" class="tab-content">
+                <ul class="space-y-1">
+                    {% for a in assignAudit %}
+                        {% if a.activ %}
+                            <li class="flex justify-between items-center py-2 px-3 bg-primary-50/50 rounded-md text-sm">
+                                <a href="{{ path('audit_tom_edit',{'tom':a.id}) }}" class="text-primary-700 hover:text-accent-700">{{ a.team.name }}: {{ a.frage }}</a>
+                                <span class="text-xs text-primary-400">{{ a.status.name }}</span>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+            <div id="tab-vvt" role="tabpanel" class="tab-content">
+                <ul class="space-y-1">
+                    {% for a in assignVvt %}
+                        {% if a.activ %}
+                            <li class="flex justify-between items-center py-2 px-3 bg-primary-50/50 rounded-md text-sm">
+                                <a href="{{ path('vvt_edit',{'id':a.id}) }}" class="text-primary-700 hover:text-accent-700">{{ a.team.name }}: {{ a.name }}</a>
+                                <span class="text-xs text-primary-400">{{ a.status.name }}</span>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+            <div id="tab-dsfa" role="tabpanel" class="tab-content">
+                <ul class="space-y-1">
+                    {% for a in assignDsfa %}
+                        {% if a.activ %}
+                            <li class="flex justify-between items-center py-2 px-3 bg-primary-50/50 rounded-md text-sm">
+                                <div>
+                                    <span class="text-primary-500 text-xs">{{ a.vvt.team.name }}:</span>
+                                    <a href="{{ path('dsfa_edit',{'dsfa':a.id}) }}" class="text-primary-700 hover:text-accent-700 ml-1">{{ a.beschreibung|raw }}</a>
+                                </div>
+                                <span class="text-xs text-primary-400">{{ a.createdAt|date('d.m.Y') }}</span>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+            <div id="tab-dw" role="tabpanel" class="tab-content">
+                <ul class="space-y-1">
+                    {% for a in assignDaten %}
+                        {% if a.activ %}
+                            <li class="flex justify-between items-center py-2 px-3 bg-primary-50/50 rounded-md text-sm">
+                                <a href="{{ path('datenweitergabe_edit',{'id':a.id}) }}" class="text-primary-700 hover:text-accent-700">{{ a.team.name }}: {{ a.gegenstand }}</a>
+                                <span class="text-xs text-primary-400">{{ a.createdAt|date('d.m.Y') }}</span>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="border-t border-primary-100 px-4 py-3">
+        <a href="{{ path('assign') }}" class="text-sm text-accent-700 hover:text-accent-800">&larr; {% trans %}showAllAssignments{% endtrans %}</a>
+    </div>
+</div>

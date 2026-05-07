@@ -1,0 +1,70 @@
+/* Module accent dots and badges only — no more card backgrounds */
+
+.dot-vvt           { @apply bg-emerald-500; }
+.dot-dsfa          { @apply bg-green-500; }
+.dot-tom           { @apply bg-sky-500; }
+.dot-kontakt       { @apply bg-purple-500; }
+.dot-datenweitergabe { @apply bg-violet-500; }
+.dot-av            { @apply bg-fuchsia-500; }
+.dot-formular      { @apply bg-amber-500; }
+.dot-policy        { @apply bg-zinc-500; }
+.dot-software      { @apply bg-blue-500; }
+.dot-tasks         { @apply bg-cyan-500; }
+.dot-loeschkonzept { @apply bg-orange-500; }
+.dot-datenkategorie { @apply bg-lime-500; }
+
+.badge-vvt           { @apply bg-emerald-50 text-emerald-700; }
+.badge-dsfa          { @apply bg-green-50 text-green-700; }
+.badge-tom           { @apply bg-sky-50 text-sky-700; }
+.badge-kontakt       { @apply bg-purple-50 text-purple-700; }
+.badge-datenweitergabe { @apply bg-violet-50 text-violet-700; }
+.badge-av            { @apply bg-fuchsia-50 text-fuchsia-700; }
+.badge-formular      { @apply bg-amber-50 text-amber-700; }
+.badge-policy        { @apply bg-zinc-50 text-zinc-700; }
+.badge-software      { @apply bg-blue-50 text-blue-700; }
+.badge-tasks         { @apply bg-cyan-50 text-cyan-700; }
+.badge-loeschkonzept { @apply bg-orange-50 text-orange-700; }
+.badge-datenkategorie { @apply bg-lime-50 text-lime-700; }
+
+.badge-akademie { @apply bg-indigo-50 text-indigo-700; }
+.badge-client   { @apply bg-pink-50 text-pink-700; }
+.badge-customer { @apply bg-teal-50 text-teal-700; }
+
+/* Legacy compatibility: cards and buttons use neutral Navy styling now */
+.card-vvt, .card-dsfa, .card-tom, .card-kontakt, .card-datenweitergabe,
+.card-av, .card-formular, .card-policy, .card-software, .card-tasks,
+.card-loeschkonzept, .card-datenkategorie, .card-akademie, .card-client, .card-customer {
+    border-radius: 0.5rem;
+    width: 100%;
+    padding: 1.25rem;
+    border: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
+}
+
+.btn-vvt, .btn-dsfa, .btn-tom, .btn-kontakt, .btn-datenweitergabe,
+.btn-av, .btn-formular, .btn-policy, .btn-software, .btn-tasks,
+.btn-loeschkonzept, .btn-datenkatekorie {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.15s, background-color 0.15s;
+    cursor: pointer;
+    background-color: #0F172A;
+    color: #FFFFFF;
+}
+.btn-vvt:hover, .btn-dsfa:hover, .btn-tom:hover, .btn-kontakt:hover, .btn-datenweitergabe:hover,
+.btn-av:hover, .btn-formular:hover, .btn-policy:hover, .btn-software:hover, .btn-tasks:hover,
+.btn-loeschkonzept:hover, .btn-datenkatekorie:hover {
+    background-color: #1E293B;
+}
+
+.card-vvt a, .card-dsfa a, .card-tom a, .card-kontakt a, .card-datenweitergabe a,
+.card-av a, .card-formular a, .card-policy a, .card-software a, .card-tasks a,
+.card-loeschkonzept a, .card-datenkategorie a, .card-akademie a, .card-client a, .card-customer a {
+    @apply text-accent-700 hover:text-accent-800;
+}

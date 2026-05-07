@@ -1,0 +1,36 @@
+{% trans_default_domain 'dashboard' %}
+<div class="bg-white border border-primary-200 rounded-lg p-5">
+    <h3 class="mb-3">{% trans %}lastChanges{% endtrans %}</h3>
+
+    {% if audit|length > 0 %}
+        <div class="mb-4">
+            <h4 class="text-xs uppercase tracking-wide text-primary-500 mb-2">{% trans %}auditQuestions{% endtrans %}</h4>
+            <ul class="text-sm space-y-1.5">
+                {% for a in audit|slice(0, 5) %}
+                    <li>
+                        <a href="{{ path('audit_tom_edit', {'tom':a.id}) }}" class="flex items-center gap-2 text-primary-700 hover:text-accent-700">
+                            <img class="w-4 h-4" src="{{ asset('images/pruefung.png') }}" alt="">
+                            {{ a.frage }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% if vvt|length > 0 %}
+        <div>
+            <h4 class="text-xs uppercase tracking-wide text-primary-500 mb-2">{% trans %}processing{% endtrans %}</h4>
+            <ul class="text-sm space-y-1.5">
+                {% for v in vvt|slice(0, 5) %}
+                    <li>
+                        <a href="{{ path('vvt_edit', {'id':v.id}) }}" class="flex items-center gap-2 text-primary-700 hover:text-accent-700">
+                            <img class="w-4 h-4" src="{{ asset('images/prozess.png') }}" alt="">
+                            {{ v.name }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</div>

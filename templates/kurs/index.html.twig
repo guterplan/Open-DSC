@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'kurs' %}
+
+{% set fullWidthLayout = true %}
+
+{% block CTA %}
+    <a href="{{ path('akademie_kurs_new') }}">
+        <span>{% trans %}addCourse{% endtrans %}</span>
+    </a>
+{% endblock %}
+
+{% block body %}
+    {{ include('kurs/__indexTable.html.twig') }}
+{% endblock %}

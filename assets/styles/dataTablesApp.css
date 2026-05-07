@@ -1,0 +1,107 @@
+td, th {
+    @apply border-0;
+}
+
+.dataTables_wrapper {
+    @apply rounded-lg border border-primary-200 max-w-[calc(100vw_-_17.5rem)] overflow-x-auto p-5 bg-white;
+}
+
+.dataTables_wrapper::after {
+    content: "";
+    @apply clear-both block;
+}
+
+.dataTables_length {
+    @apply p-0 float-left pb-5 text-primary-500 text-sm;
+}
+
+.dataTables_filter {
+    @apply p-0 float-right pb-5 text-primary-500 text-sm;
+}
+
+.dataTables_info {
+    @apply mt-10 float-left text-primary-500 text-sm leading-7;
+}
+
+.dataTables_paginate {
+    @apply mt-10 float-right;
+}
+
+.dataTables_filter input {
+    @apply w-auto ml-2 px-2 py-1 text-sm;
+}
+
+.dataTables_paginate a {
+    @apply ml-1 inline-flex items-center px-3 py-1.5 rounded-md text-[13px] font-medium bg-white border border-primary-200 hover:bg-primary-50 text-primary-700 cursor-pointer transition-colors duration-150;
+}
+
+.dataTables_paginate a.paginate_button.current {
+    @apply bg-primary-900 text-white border-primary-900;
+}
+
+.dataTables_paginate a.paginate_button.disabled {
+    @apply cursor-default bg-primary-50 text-primary-400 border-primary-100 hover:bg-primary-50;
+}
+
+table.dataTable {
+    @apply w-full;
+}
+
+table.dataTable > thead {
+    @apply bg-primary-50;
+}
+
+table.dataTable > thead > tr > th {
+    @apply px-3 py-3 text-left text-xs font-semibold text-primary-500 uppercase tracking-wide border-b border-primary-200;
+}
+
+table.dataTable > thead > tr > th:first-child {
+    @apply py-3 pl-4 pr-3 sm:pl-6;
+}
+
+table.dataTable > thead > tr > th:last-child {
+    @apply relative py-3 pl-3 pr-4 sm:pr-6;
+}
+
+table.dataTable > tbody > tr {
+    @apply border-b border-primary-100;
+}
+
+table.dataTable > tbody > tr:nth-child(odd) {
+    @apply bg-white hover:bg-primary-50/50;
+}
+
+table.dataTable > tbody > tr:nth-child(even) {
+    @apply bg-primary-50/30 hover:bg-primary-50/50;
+}
+
+table.dataTable > tbody > tr > td {
+    @apply px-3 py-4 text-sm text-primary-700;
+}
+
+table.dataTable > tbody > tr > td:first-child {
+    @apply whitespace-nowrap py-4 pl-4 pr-3 sm:pl-6;
+}
+
+table.dataTable > tbody > tr > td:last-child {
+    @apply relative whitespace-nowrap py-4 pl-3 pr-4 sm:pr-6;
+}
+
+table.dataTable > tbody > tr > td > a {
+    @apply font-medium text-accent-700 hover:text-accent-800;
+}
+
+table.dataTable > tbody > tr > td > a.text-danger {
+    @apply text-red-600;
+}
+
+table.dataTable > tbody > tr > td:last-child a {
+    @apply ml-1;
+}
+
+table.dataTable > tbody > tr[data-href] > td {
+    @apply cursor-pointer;
+}
+
+.row-color {
+}

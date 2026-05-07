@@ -1,0 +1,55 @@
+{% trans_default_domain 'dashboard' %}
+<div class="bg-white border border-primary-200 rounded-lg p-5">
+    <h3 class="mb-3">{% trans %}criticalProcesses{% endtrans %}</h3>
+
+    {% if kAudit|length > 0 %}
+        <div class="mb-4">
+            <h4 class="text-xs uppercase tracking-wide text-primary-500 mb-2">{% trans %}auditQuestions{% endtrans %}</h4>
+            <ul class="text-sm space-y-1.5">
+                {% for a in kAudit %}
+                    <li>
+                        <a href="{{ path('audit_tom_edit', {'tom':a.id}) }}" class="flex items-center gap-2 text-primary-700 hover:text-accent-700">
+                            <img class="w-4 h-4" src="{{ asset('icons/pruefung.svg') }}" alt="">
+                            <span class="text-xs text-primary-400">{{ a.createdAt|date('d.m.Y H:i') }}</span>
+                            <span>{{ a.frage }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% if kVvt|length > 0 %}
+        <div class="mb-4">
+            <h4 class="text-xs uppercase tracking-wide text-primary-500 mb-2">{% trans %}vvts{% endtrans %}</h4>
+            <ul class="text-sm space-y-1.5">
+                {% for v in kVvt %}
+                    <li>
+                        <a href="{{ path('vvt_edit', {'id':v.id}) }}" class="flex items-center gap-2 text-primary-700 hover:text-accent-700">
+                            <img class="w-4 h-4" src="{{ asset('icons/prozess.svg') }}" alt="">
+                            <span class="text-xs text-primary-400">{{ v.createdAt|date('d.m.Y H:i') }}</span>
+                            <span>{{ v.name }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% if openDsfa|length > 0 %}
+        <div>
+            <h4 class="text-xs uppercase tracking-wide text-primary-500 mb-2">{% trans %}openDsfa{% endtrans %}</h4>
+            <ul class="text-sm space-y-1.5">
+                {% for d in openDsfa %}
+                    <li>
+                        <a href="{{ path('dsfa_edit', {'dsfa':d.id}) }}" class="flex items-center gap-2 text-primary-700 hover:text-accent-700">
+                            <span class="text-xs text-primary-400">{{ d.createdAt|date('d.m.Y H:i') }}</span>
+                            <span>{{ d.vvt.name }}</span>
+                            <span class="text-amber-600 text-xs">({% trans %}{% if not d.dsb %}dsbMissing{% else %}resultMissing{% endif %}{% endtrans %})</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</div>

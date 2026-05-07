@@ -1,0 +1,14 @@
+{% trans_default_domain 'email' %}
+{% block subject %}{% trans %}subject.passwordReset{% endtrans %}{% endblock %}
+
+{% block body_text %}
+    {% autoescape false %}
+        {% trans %}body.passwordReset{% endtrans %}
+        {{ link }}
+        {% trans %}salutation.kindRegards{% endtrans %}
+    {% endautoescape %}
+{% endblock %}
+
+{% block body_html %}
+    {% include 'email/addUser/resetting_html.html.twig' %}
+{% endblock %}

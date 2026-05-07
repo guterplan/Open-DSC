@@ -1,0 +1,46 @@
+{% trans_default_domain 'task' %}
+<div class="dl-wrapper mb-5">
+    <div class="dl-head">
+        <h3>{{ task.title }}</h3>
+    </div>
+    <div class="dl-content">
+        <dl>
+            <div>
+                <dt>{% trans %}task.word{% endtrans %}</dt>
+                <dd class="editor-output">{{ task.task|raw }}</dd>
+            </div>
+            <div>
+                <dt>{% trans %}priority{% endtrans %}</dt>
+                <dd>{{ task.prioString }}</dd>
+            </div>
+            <div>
+                <dt>{% trans %}deadlineDue{% endtrans %}</dt>
+                <dd>{{ task.endDate ? task.endDate|date('d.m.Y') }}</dd>
+            </div>
+        </dl>
+    </div>
+</div>
+<div class="dl-wrapper">
+    <div class="dl-content">
+        <dl>
+            <div>
+                <dt>{% trans from 'general' %}createdBy{% endtrans %}</dt>
+                <dd>{{ task.user.email }}</dd>
+            </div>
+            {% if task.updatedBy %}
+                <div>
+                    <dt>{% trans from 'general' %}editedBy{% endtrans %}</dt>
+                    <dd>{{ task.updatedBy.email }}</dd>
+                </div>
+            {% endif %}
+            <div>
+                <dt>{% trans from 'general' %}createdAt{% endtrans %}</dt>
+                <dd>{{ task.createdAt|date('d.m.Y') }}</dd>
+            </div>
+            <div>
+                <dt>{% trans %}finishedAt{% endtrans %}</dt>
+                <dd>{{ task.doneDate ? task.doneDate|date('d.m.Y') }}</dd>
+            </div>
+        </dl>
+    </div>
+</div>

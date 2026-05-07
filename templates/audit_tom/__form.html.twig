@@ -1,0 +1,22 @@
+{% trans_default_domain 'audit_tom' %}
+
+{{ form_start(form) }}
+    <fieldset {% if not activ %}class="disabled"{% endif %}>
+        {% if activNummer %}
+            {{ form_row(form.nummer) }}
+        {% endif %}
+        {{ form_row(form.frage) }}
+        {{ form_row(form.bemerkung) }}
+        {{ form_row(form.empfehlung) }}
+    </fieldset>
+    <fieldset>
+        {{ form_row(form.status) }}
+        {{ form_row(form.kategorie) }}
+        {{ form_row(form.abteilung) }}
+        {{ form_row(form.ziele) }}
+        {{ form_row(form.tomAttribut) }}
+        {{ form_row(form.tomZiel) }}
+    </fieldset>
+    {{ form_row(form.save, {disabled: not activ, row_attr: {class: 'form-buttons'}}) }}
+    {{ form_rest(form) }}
+{{ form_end(form) }}

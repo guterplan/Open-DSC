@@ -1,0 +1,52 @@
+{% trans_default_domain 'dashboard' %}
+<h3 class="mb-4">{% trans %}quickAccess{% endtrans %}</h3>
+<div class="grid grid-cols-2 gap-2">
+    <a href="{{ path('vvt') }}" class="flex items-center gap-2 px-3 py-2.5 bg-white border border-primary-200 rounded-md text-sm text-primary-700 hover:bg-primary-50 hover:text-primary-900 transition-colors duration-150">
+        <span class="w-2 h-2 rounded-sm bg-emerald-500 flex-none"></span>
+        <span>VVT <span class="text-primary-400 text-xs">({{ vvt|length }})</span></span>
+    </a>
+    <a href="{{ path('tom') }}" class="flex items-center gap-2 px-3 py-2.5 bg-white border border-primary-200 rounded-md text-sm text-primary-700 hover:bg-primary-50 hover:text-primary-900 transition-colors duration-150">
+        <span class="w-2 h-2 rounded-sm bg-sky-500 flex-none"></span>
+        <span>TOMs <span class="text-primary-400 text-xs">({{ tom|length }})</span></span>
+    </a>
+    <a href="{{ path('datenweitergabe') }}" class="flex items-center gap-2 px-3 py-2.5 bg-white border border-primary-200 rounded-md text-sm text-primary-700 hover:bg-primary-50 hover:text-primary-900 transition-colors duration-150">
+        <span class="w-2 h-2 rounded-sm bg-violet-500 flex-none"></span>
+        <span>Weitergabe <span class="text-primary-400 text-xs">({{ daten|length }})</span></span>
+    </a>
+    <a href="{{ path('auftragsverarbeitung') }}" class="flex items-center gap-2 px-3 py-2.5 bg-white border border-primary-200 rounded-md text-sm text-primary-700 hover:bg-primary-50 hover:text-primary-900 transition-colors duration-150">
+        <span class="w-2 h-2 rounded-sm bg-fuchsia-500 flex-none"></span>
+        <span>AV <span class="text-primary-400 text-xs">({{ av|length }})</span></span>
+    </a>
+    <a href="{{ path('kontakt') }}" class="flex items-center gap-2 px-3 py-2.5 bg-white border border-primary-200 rounded-md text-sm text-primary-700 hover:bg-primary-50 hover:text-primary-900 transition-colors duration-150">
+        <span class="w-2 h-2 rounded-sm bg-purple-500 flex-none"></span>
+        <span>Kontakte <span class="text-primary-400 text-xs">({{ kontakte|length }})</span></span>
+    </a>
+    <a href="{{ path('forms') }}" class="flex items-center gap-2 px-3 py-2.5 bg-white border border-primary-200 rounded-md text-sm text-primary-700 hover:bg-primary-50 hover:text-primary-900 transition-colors duration-150">
+        <span class="w-2 h-2 rounded-sm bg-amber-500 flex-none"></span>
+        <span>Formulare <span class="text-primary-400 text-xs">({{ forms|length }})</span></span>
+    </a>
+    <a href="{{ path('policies') }}" class="flex items-center gap-2 px-3 py-2.5 bg-white border border-primary-200 rounded-md text-sm text-primary-700 hover:bg-primary-50 hover:text-primary-900 transition-colors duration-150">
+        <span class="w-2 h-2 rounded-sm bg-zinc-500 flex-none"></span>
+        <span>Richtlinien <span class="text-primary-400 text-xs">({{ policies|length }})</span></span>
+    </a>
+    <a href="{{ path('software') }}" class="flex items-center gap-2 px-3 py-2.5 bg-white border border-primary-200 rounded-md text-sm text-primary-700 hover:bg-primary-50 hover:text-primary-900 transition-colors duration-150">
+        <span class="w-2 h-2 rounded-sm bg-blue-500 flex-none"></span>
+        <span>Software <span class="text-primary-400 text-xs">({{ software|length }})</span></span>
+    </a>
+    <a href="{{ path('tasks') }}" class="flex items-center gap-2 px-3 py-2.5 bg-white border border-primary-200 rounded-md text-sm text-primary-700 hover:bg-primary-50 hover:text-primary-900 transition-colors duration-150">
+        <span class="w-2 h-2 rounded-sm bg-cyan-500 flex-none"></span>
+        <span>Aufgaben <span class="text-primary-400 text-xs">({{ tasks|length }})</span></span>
+    </a>
+    <a href="{{ path('app_loeschkonzept_index') }}" class="flex items-center gap-2 px-3 py-2.5 bg-white border border-primary-200 rounded-md text-sm text-primary-700 hover:bg-primary-50 hover:text-primary-900 transition-colors duration-150">
+        <span class="w-2 h-2 rounded-sm bg-orange-500 flex-none"></span>
+        <span>L&ouml;schkonzept <span class="text-primary-400 text-xs">({{ loeschkonzepte|length }})</span></span>
+    </a>
+    <a href="{{ path('app_vvtdatenkategorie_index') }}" class="flex items-center gap-2 px-3 py-2.5 bg-white border border-primary-200 rounded-md text-sm text-primary-700 hover:bg-primary-50 hover:text-primary-900 transition-colors duration-150">
+        <span class="w-2 h-2 rounded-sm bg-lime-500 flex-none"></span>
+        <span>Datenkategorien <span class="text-primary-400 text-xs">({{ vvtdatenkategorien|length }})</span></span>
+    </a>
+    <a href="{{ path('dsfa') }}" class="flex items-center gap-2 px-3 py-2.5 bg-white border border-primary-200 rounded-md text-sm text-primary-700 hover:bg-primary-50 hover:text-primary-900 transition-colors duration-150">
+        <span class="w-2 h-2 rounded-sm bg-green-500 flex-none"></span>
+        <span>DSFA <span class="text-primary-400 text-xs">({{ dsfa|length }})</span></span>
+    </a>
+</div>
